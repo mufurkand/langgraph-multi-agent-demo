@@ -14,10 +14,10 @@ class State(TypedDict):
 
 
 @tool
-def invoke(next: Literal["fs_agent", "search_agent", "FINISH"], task: str):
+def invoke(next: Literal["fs_agent", "search_agent"], task: str):
     """
     Route to the next agent with a specific task.
-    Use 'fs_agent' for file operations, 'search_agent' for web searches, and 'FINISH' when done.
+    Use 'fs_agent' for file operations, 'search_agent' for web searches.
     task: the specific instruction to give the agent
     """
     return
