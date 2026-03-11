@@ -1,14 +1,18 @@
-from src.agents.fs_agent import fs_agent
+from src.supervisor import supervisor_graph
 from langchain_core.messages import HumanMessage
 
-for step in fs_agent.stream(
+for step in supervisor_graph.stream(
     {
         "messages": [
             HumanMessage(
-                content="Write a haiku about cats into a file called haiku.txt"
+                content="Search for the latest Python release and save the version number to python_release.txt"
             )
-        ]
+        ],
+        "next": "",
     }
 ):
-    print(step)
+    for node, update in step.items():
+        print(f"\n[{node}]")
+        for message in update["messages"]:
+            message.pretty_print()
     print("---")
